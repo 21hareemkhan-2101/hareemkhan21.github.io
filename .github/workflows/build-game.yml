@@ -58,7 +58,7 @@ jobs:
 
 
       - name: Build game
-        run: npm run build -- --base=/game/
+        run: npm run build -- --base=/hareemkhan21.github.io/game/
         working-directory: ${{ env.PROJECT_DIR }}
 
       - name: Copy game to website
