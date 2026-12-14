@@ -1,9 +1,60 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Games</title><link rel="stylesheet" href="style.css"></head><body><div class="wrap">
-<h1 id="dev">Games</h1><p class="muted">Free, fun puzzle games for Android.</p><div id="apps"></div>
-<footer class="muted"><a href="privacy.html">Privacy Policy</a> · Contact: <span id="mail"></span></footer></div>
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hareem Khan Games</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.game-card {background:#222b49;padding:24px;border-radius:18px;margin:25px 0;border:1px solid #394363}
+.game-card h2 {color:white}
+.btn {display:inline-block;padding:12px 20px;margin:8px 5px 8px 0;border-radius:9px;background:#ffc857;color:#111;text-decoration:none;font-weight:bold}
+.play {background:#42d392}
+.shots {display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.shots img {width:30%;min-width:120px;border-radius:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1 id="dev">Hareem Khan Games</h1>
+<p class="muted">Free, fun puzzle games for Android.</p>
+
+<div class="game-card">
+<h2>🎮 Color Sort Mania</h2>
+<p class="muted">Sort colorful balls, complete levels and enjoy 4 exciting game modes!</p>
+
+<a class="btn play" href="game/">▶ PLAY GAME</a>
+
+<a class="btn" href="downloads/color-sort-mania.apk" download>
+⬇ DOWNLOAD APK
+</a>
+
+<h3>Game Screenshots</h3>
+<div class="shots">
+<img src="screenshots/screen1.png" alt="Game screenshot 1">
+<img src="screenshots/screen2.png" alt="Game screenshot 2">
+<img src="screenshots/screen3.png" alt="Game screenshot 3">
+</div>
+</div>
+
+<footer class="muted">
+<a href="privacy.html">Privacy Policy</a>
+· Contact: <span id="mail"></span>
+</footer>
+
+</div>
+
 <script>
-fetch('site.json').then(r=>r.json()).then(s=>{document.getElementById('dev').textContent=s.developerName+' Games';document.title=s.developerName+' Games';
-document.getElementById('mail').textContent=s.email;document.getElementById('apps').innerHTML=s.apps.map(a=>`<div class="card"><h2>${a.name}</h2>`+
-(a.playUrl?`<a class="btn" href="${a.playUrl}">Get it on Google Play</a>`:`<p class="muted">Coming soon on Google Play</p>`)+`</div>`).join('')});
-</script></body></html>
+fetch('site.json')
+.then(r=>r.json())
+.then(s=>{
+document.getElementById('dev').textContent=s.developerName+' Games';
+document.title=s.developerName+' Games';
+document.getElementById('mail').textContent=s.email;
+})
+.catch(e=>console.log('Website loaded'));
+</script>
+</body>
+</html>
