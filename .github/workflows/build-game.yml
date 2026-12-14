@@ -51,9 +51,11 @@ jobs:
           fi
           echo "PROJECT_DIR=$(dirname "$PACKAGE")" >> "$GITHUB_ENV"
 
+
       - name: Install dependencies
-        run: npm install
+        run: npm install --legacy-peer-deps
         working-directory: ${{ env.PROJECT_DIR }}
+
 
       - name: Build game
         run: npm run build -- --base=/game/
