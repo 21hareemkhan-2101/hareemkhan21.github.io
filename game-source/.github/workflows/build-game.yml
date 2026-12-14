@@ -1,1 +1,68 @@
 
+name: Build Color Sort Mania
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'game-source/**'
+      - '.github/workflows/build-game.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout website
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Extract game ZIP
+        run: |
+          mkdir game-temp
+          unzip -q game-source/color-sort-mania-inner.zip -d game-temp
+
+      - name: Install dependencies
+        working-directory: game-temp
+        run: npm install
+
+      - name: Build game
+        working-directory: game-temp
+        run: npm run build -- --base=/game/
+
+      - name: Add game to website
+        run: |
+          mkdir -p game
+          cp -R game-temp/dist/. game/
+
+      - name: Upload website
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy website
+        id: deployment
+        uses: actions/deploy-pages@v4
