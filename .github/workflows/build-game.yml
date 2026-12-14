@@ -1,1 +1,82 @@
 
+name: Build Color Sort Mania
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'game-source/**'
+      - '.github/workflows/build-game.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout website
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Find and extract game ZIP
+        run: |
+          ZIP_FILE=$(find game-source -maxdepth 1 -name 'color-sort-mania-inner*.zip' -print -quit)
+          if [ -z "$ZIP_FILE" ]; then
+            echo "Game ZIP not found"
+            exit 1
+          fi
+          mkdir game-temp
+          unzip -q "$ZIP_FILE" -d game-temp
+
+      - name: Find game project
+        run: |
+          PACKAGE=$(find game-temp -name package.json -print -quit)
+          if [ -z "$PACKAGE" ]; then
+            echo "package.json not found"
+            exit 1
+          fi
+          echo "PROJECT_DIR=$(dirname "$PACKAGE")" >> "$GITHUB_ENV"
+
+      - name: Install dependencies
+        run: npm install
+        working-directory: ${{ env.PROJECT_DIR }}
+
+      - name: Build game
+        run: npm run build -- --base=/game/
+        working-directory: ${{ env.PROJECT_DIR }}
+
+      - name: Copy game to website
+        run: |
+          mkdir -p game
+          cp -R "$PROJECT_DIR/dist/." game/
+
+      - name: Upload website
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy website
+        id: deployment
+        uses: actions/deploy-pages@v4
