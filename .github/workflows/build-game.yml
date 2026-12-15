@@ -5,9 +5,7 @@ on:
   push:
     branches:
       - main
-    paths:
-      - 'game-source/**'
-      - '.github/workflows/build-game.yml'
+    
   workflow_dispatch:
 
 permissions:
